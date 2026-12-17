@@ -1,0 +1,162 @@
+---
+title: "Starter report"
+subtitle: "Modern scientific and technical publishing showcase"
+author: "Leatuyr Bertyk"
+affiliation: "FIT | HCMUS"
+date: today
+date-format: "MMMM, YYYY"
+lang: en
+logo: "assets/fit_logo.png"
+paper: "us-letter"
+fontsize: 11pt
+mainfont: "Arial"
+headingfont: "Bitter"
+format:
+  typst:
+    keep-typ: true
+    template-partials:
+      - typst-template.typ
+      - typst-show.typ
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+# Overview
+
+This starter document demonstrates how **Quarto** and **Typst** combine plain-text Markdown, LaTeX mathematics, syntax-highlighted code, responsive multi-column layouts, KPI cards, and native vector graphics into a publication-ready PDF that compiles in milliseconds.
+
+Multilingual UTF-8 text works out of the box, for example, Vietnamese academic prose renders cleanly alongside English: *Hệ thống xuất bản khoa học hiện đại hỗ trợ đầy đủ tiếng Việt, công thức toán học và đồ họa vector sắc nét.*
+
+```{=typst}
+#v(6pt)
+#grid(
+  columns: (1fr, 1fr, 1fr),
+  gutter: 12pt,
+  status-boxes(top-text: "COMPILE SPEED", bottom-text: "< 200 ms"),
+  status-boxes(top-text: "EXTERNAL DEPS", bottom-text: "Zero LaTeX"),
+  status-boxes(top-text: "OUTPUT QUALITY", bottom-text: "Vector PDF"),
+)
+#v(6pt)
+```
+
+# Mathematical typesetting
+
+Standard LaTeX math syntax translates seamlessly into Typst equations. For instance, the Fermi-Dirac occupancy probability at energy $E$ and temperature $T$ is:
+
+$$
+f_{\text{FD}}(E) = \frac{1}{1 + \exp\left(\frac{E - E_F}{k_B T}\right)},
+$$
+
+and piecewise charge density across a P-N junction can be expressed cleanly as:
+
+$$
+\rho(z) =
+\begin{cases}
+  0 & \text{if } z < -L_1 \\
+  \rho_1 < 0 & \text{if } -L_1 < z < 0 \\
+  \rho_2 > 0 & \text{if } 0 < z < L_2 \\
+  0 & \text{if } z > L_2
+\end{cases}
+$$
+
+# Multi-column layouts
+
+Using the custom `#split(...)` helper, you can combine Markdown lists, emphasis, and equations side by side with automatic gutter scaling:
+
+```{=typst}
+#split(50, 50)[
+```
+### Why Quarto + Typst?
+
+- Fast iteration: Near-instant live preview via `quarto preview`.
+- Clean version control: Plain-text `.qmd` files produce readable Git diffs.
+- Programmable styling: Customize headers, footers, and cards directly in Typst.
+```{=typst}
+][
+```
+### Ideal Use Cases
+
+- Coursework and lab benchmark reports
+- Math, physics, and ML problem sets
+- Competition / contest solution write-ups
+- Parameterized batch reports (R & Python)
+```{=typst}
+]
+```
+
+# Code listings and tables
+
+Syntax-highlighted code blocks work cleanly for Python, C++, R, MATLAB, and more:
+
+```python
+def binary_search(arr: list[int], target: int) -> int:
+    low, high = 0, len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        if arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+```
+
+Tables automatically break cleanly across pages when they grow long:
+
+| Algorithm | Time Complexity | Space Complexity | Best Use Case |
+| --- | --- | --- | --- |
+| Naive Search | $O(N \cdot M)$ | $O(1)$ | Tiny inputs |
+| Standard Trie | $O(N \cdot L_{\max})$ | $O(\Sigma \cdot K)$ | Prefix lookup |
+| Aho-Corasick | $O(N + M + Z)$ | $O(\Sigma \cdot K)$ | Multi-pattern matching |
+
+{{< pagebreak >}}
+
+# Native Typst vector diagrams
+
+Because Typst is a full programmable layout language, you can draw crisp vector diagrams directly inside `.qmd` without external graphics software:
+
+```{=typst}
+#panel(
+  title: "Quarto + Typst Publishing Pipeline",
+  source-text: "Drawn natively with Typst vector primitives",
+)[
+  #align(center)[
+    #let step-box(label, accent: rgb("#002D72")) = rect(
+      width: 118pt,
+      height: 30pt,
+      radius: 5pt,
+      fill: white,
+      stroke: 1.4pt + accent,
+      align(center + horizon)[
+        #text(size: 9pt, weight: "bold", fill: rgb("#1e293b"))[#label]
+      ],
+    )
+    #let arrow = line(length: 28pt, stroke: 1.8pt + rgb("#68ACE5"))
+
+    #grid(
+      columns: (auto, auto, auto, auto, auto),
+      align: center + horizon,
+      gutter: 6pt,
+      step-box("1. Write (.qmd)"),
+      arrow,
+      step-box("2. Execute Code"),
+      arrow,
+      step-box("3. Typst → PDF", accent: rgb("#4E97E0")),
+    )
+  ]
+]
+```
+
+```{=typst}
+#v(8pt)
+#align(center)[
+  #grid(
+    columns: (auto, auto, auto),
+    align: center + horizon,
+    ..connected-boxes(text1: "Plain-Text Source", text2: "Publication-Grade PDF"),
+  )
+]
+```
