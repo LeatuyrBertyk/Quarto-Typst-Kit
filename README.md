@@ -34,12 +34,12 @@ Together, Quarto + Typst gives you:
 
 ### Highlights included in this kit
 
-- Easy YAML settings: Change `title`, `subtitle`, `author`, `date`, `lang`, `logo`, `paper`, `fontsize`, fonts, and colors right at the top of your `.qmd` file—no need to touch `.typ` files for each new document.
+- Easy YAML settings: Change `title`, `subtitle`, `author`, `date`, `lang`, `logo`, `paper`, `fontsize`, fonts, and colors right at the top of your `.qmd` file, no need to touch `.typ` files for each new document.
 - Works 100% offline: No external Typst packages need to be downloaded to compile.
 - Smart header styles: Add `logo: "assets/fit_logo.png"` to show an organization logo at the top, or leave it out for a clean, minimal text header.
 - Page-friendly tables and figures: Long tables and tall figures flow cleanly across pages instead of getting cut off or leaving awkward empty gaps.
 - Reusable Typst components: Built-in helpers for multi-column layouts (`#split`), stat cards (`#status-boxes`), connected badges (`#connected-boxes`), figure boxes (`#panel`), divider lines (`#blueline`), and source notes (`#source`).
-- Built-in vector diagrams: Draw sharp decision trees, flowcharts, and diagrams directly inside your `.qmd` file using Typst shapes (`rect`, `line`, `place`, `scale`)—no external drawing app needed.
+- Built-in vector diagrams: Draw sharp decision trees, flowcharts, and diagrams directly inside your `.qmd` file using Typst shapes (`rect`, `line`, `place`, `scale`),no external drawing app needed.
 - Reproducible R/ggplot2 workflow: Includes a helper (`R/render.R`) that exports transparent SVG charts and places them into styled multi-panel Typst boxes automatically.
 
 ---
