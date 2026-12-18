@@ -174,3 +174,9 @@ This template setup works well for many kinds of academic and technical document
 
 - Built with **[Quarto](https://quarto.org/)** and **[Typst](https://typst.app/)**.
 - Visual style and Typst template layout inspired by the [Johns Hopkins International Vaccine Access Center (IVAC) state-level childhood immunization report template](https://github.com/claritydatastudio/state-immunization-reports).
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
