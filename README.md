@@ -1,5 +1,9 @@
 # Academic and technical publishing kit using Quarto + Typst
 
+[![Quarto](https://img.shields.io/badge/Quarto-report-75AADB?logo=quarto&logoColor=white)](https://quarto.org/)
+[![Typst](https://img.shields.io/badge/Typst-typesetting-239DAD?logo=typst&logoColor=white)](https://typst.app/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A ready-to-use collection of templates for building clean PDF documents (coursework reports, lab benchmarks, problem sets, contest solutions, and especially data-driven research briefs) with **[Quarto](https://quarto.org/)** and **[Typst](https://typst.app/)**.
 
 ---
