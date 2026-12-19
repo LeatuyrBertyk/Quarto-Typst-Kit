@@ -80,7 +80,7 @@ Quarto-Typst-Kit/
 
 ## Quick start
 
-### 1. Prerequisites
+### 0. Prerequisites
 
 - **[Quarto CLI](https://quarto.org/docs/get-started/)** (v1.5+ recommended; Typst is already included).
 - *(Optional)* Recommended fonts: **[Bitter](https://fonts.google.com/specimen/Bitter)** (headings) and **Arial**, **Inter**, or **Times New Roman** (body text). If these are not installed, the template falls back automatically to `DejaVu Serif`, `DejaVu Sans`, and `DejaVu Sans Mono`.
@@ -89,6 +89,13 @@ Quarto-Typst-Kit/
   ```r
   install.packages(c("ggplot2", "tidyr", "latex2exp"))
   ```
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/LeatuyrBertyk/Quarto-Typst-Kit
+cd Quarto-Typst-Kit
+```
 
 ### 2. Render the basic starter template
 
