@@ -283,7 +283,7 @@
     let heading-color = if level == "1" { primary } else { rgb("#1e293b") }
 
     set text(size: size, fill: heading-color, font: heading-fonts, weight: "bold")
-    if level == "1" and uppercase-title { upper(it) } else { it }
+    if uppercase-title and level != "1" { upper(it) } else { it }
   }
 
   // Document Header (automatically adapts whether a logo is provided or not)
